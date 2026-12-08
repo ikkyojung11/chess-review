@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <style>html, body { touch-action: manipulation; }</style>
+  <script>
+    // 앱처럼: 두 번 탭·두 손가락 확대 막기 (아이폰 사파리는 viewport 설정을 무시해서 따로 막음)
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+    // 안드로이드 '앱 설치' 신호를 일찍 받아두기
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });
+  </script>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#23211e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="체스 복기" />
+  <title>체스 복기</title>
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://api.chess.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "preact": "https://cdn.jsdelivr.net/npm/preact@10.26.9/+esm",
+      "preact/hooks": "https://cdn.jsdelivr.net/npm/preact@10.26.9/hooks/+esm",
+      "htm": "https://cdn.jsdelivr.net/npm/htm@3.1.1/+esm",
+      "chess.js": "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/preact@10.26.9/+esm" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/preact@10.26.9/hooks/+esm" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/htm@3.1.1/+esm" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm" crossorigin />
+  <link rel="modulepreload" href="./main.js" />
+  <link rel="modulepreload" href="./lib.js" />
+  <link rel="modulepreload" href="./home.js" />
+  <link rel="modulepreload" href="./review.js" />
+  <link rel="modulepreload" href="./history.js" />
+  <link rel="modulepreload" href="./watcher.js" />
+  <link rel="modulepreload" href="./chesscom.js" />
+  <link rel="modulepreload" href="./db.js" />
+  <link rel="modulepreload" href="./engine.js" />
+  <link rel="modulepreload" href="./analysis.js" />
+  <link rel="modulepreload" href="./classify.js" />
+  <link rel="modulepreload" href="./board.js" />
+  <link rel="modulepreload" href="./widgets.js" />
+  <link rel="modulepreload" href="./openings.js" />
+  <link rel="modulepreload" href="./cache.js" />
+  <link rel="modulepreload" href="./history-helpers.js" />
+  <link rel="modulepreload" href="./install.js" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/wK.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/wQ.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/wR.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/wB.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/wN.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/wP.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/bK.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/bQ.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/bR.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/bB.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/bN.svg" />
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/cburnett/bP.svg" />
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div id="app"><div class="boot">불러오는 중…</div></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
